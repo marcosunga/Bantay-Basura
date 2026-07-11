@@ -126,7 +126,7 @@ def generate_reports(n: int = 24):
     # with the other five categories -- it's a rarer but higher-priority report type.
     category_weights = [0.24, 0.22, 0.22, 0.10, 0.08, 0.14]
     for i in range(n):
-        days_ago = random.randint(0, 45)
+        days_ago = random.randint(0, 100)
         created = datetime.datetime.now() - datetime.timedelta(days=days_ago, hours=random.randint(0, 23))
         status = random.choices(STATUSES, weights=[0.28, 0.18, 0.24, 0.30])[0]
         category = random.choices(REPORT_CATEGORIES, weights=category_weights)[0]
