@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="shell">
+    <div class="grid grid-2" style="align-items:center; gap:48px;">
+      <div>
+        <span class="eyebrow">Republic Act 9003 · Local Compliance Tool</span>
+        <h1>Every sack of garbage, tracked from bin to barangay to landfill runway.</h1>
+        <p class="lede">Bantay Basura gives {{ lgu_name }}'s environment office one place to watch collection
+          volumes, forecast where waste is heading before it becomes a crisis, answer residents' segregation
+          questions instantly, and route illegal-dumping reports to the right desk.</p>
+        <div class="hero-actions">
+          <a href="/dashboard" class="btn btn-primary">Open Dashboard</a>
+          <a href="/predictive" class="btn btn-ghost">See the Forecast</a>
+        </div>
+      </div>
+      <div class="ticket-stack">
+        <div class="manifest">
+          <div class="manifest-head">
+            <span class="title">Collection Manifest</span>
+            <span class="code">No. WM-0417</span>
+          </div>
+          <div class="manifest-body">
+            <table class="data-table">
+              <tr><td><span class="waste-swatch sw-biodegradable"></span>Biodegradable</td><td class="mono">18,240 kg</td></tr>
+              <tr><td><span class="waste-swatch sw-recyclable"></span>Recyclable</td><td class="mono">6,120 kg</td></tr>
+              <tr><td><span class="waste-swatch sw-residual"></span>Residual</td><td class="mono">9,870 kg</td></tr>
+              <tr><td><span class="waste-swatch sw-special"></span>Special/Hazardous</td><td class="mono">640 kg</td></tr>
+            </table>
+            <hr class="divider">
+            <div style="display:flex; align-items:center; gap:16px;">
+              <div class="stamp"><span class="stamp-value">38%</span><span class="stamp-label">Diverted</span></div>
+              <p style="margin:0; font-size:13px;">Sample month-end totals across 10 barangays — live figures are on the Dashboard, pulled straight from hauler logs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="shell">
+    <div class="callout">
+      <span class="callout-kicker">New — added after the Cebu landfill tragedy</span>
+      <p style="font-size:13.5px; margin-bottom:10px;">Following the January 8, 2026 collapse at the Binaliw landfill
+      in Cebu City, which killed 36 people, {{ lgu_name }} added a standing <strong>Landfill Safety Monitor</strong>
+      that tracks waste height, slope, rainfall saturation, and benching compliance at local disposal sites, and
+      logs an automatic advisory when a safety threshold is crossed.</p>
+      <a href="/landfill-safety" class="btn btn-primary btn-sm">Open Landfill Safety Monitor</a>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="shell">
+    <div class="section-head">
+      <div><span class="kicker">What's inside</span><h2>Five tools, one waste stream</h2></div>
+    </div>
+    <div class="grid grid-4">
+      <a href="/dashboard" class="card" style="text-decoration:none; color:inherit;">
+        <h3>Dashboard</h3>
+        <p style="font-size:13.5px;">Live collection volumes by barangay and waste type, diversion rate against the RA 9003 target, and open citizen reports.</p>
+      </a>
+      <a href="/predictive" class="card" style="text-decoration:none; color:inherit;">
+        <h3>Predictive Analytics</h3>
+        <p style="font-size:13.5px;">6-month waste forecasts per category, seasonal load warnings, and a disposal-capacity runway estimate.</p>
+      </a>
+      <a href="/landfill-safety" class="card" style="text-decoration:none; color:inherit;">
+        <h3>Landfill Safety Monitor</h3>
+        <p style="font-size:13.5px;">Waste height, slope, and saturation tracking per disposal site, with automatic advisories when thresholds are crossed.</p>
+      </a>
+      <a href="/chatbot" class="card" style="text-decoration:none; color:inherit;">
+        <h3>Basura Bot</h3>
+        <p style="font-size:13.5px;">Answers segregation, schedule, composting, and RA 9003 questions in English and Tagalog, day or night.</p>
+      </a>
+      <a href="/reports" class="card" style="text-decoration:none; color:inherit;">
+        <h3>File a Report</h3>
+        <p style="font-size:13.5px;">Residents flag illegal dumping, missed pickups, overflowing bins, or landfill hazards in under a minute — routed straight to ENRO.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="tight" style="background:var(--paper-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="shell">
+    <div class="section-head">
+      <div><span class="kicker">Why it exists</span><h2>The problem with paper logbooks</h2></div>
+    </div>
+    <div class="grid grid-3">
+      <div>
+        <h3 style="font-size:0.95rem;">Blind spots between barangays</h3>
+        <p style="font-size:13.5px;">Collection logs sit in separate barangay notebooks, so the municipal ENRO only sees a citywide problem — like a dumpsite nearing capacity — after it's already urgent.</p>
+      </div>
+      <div>
+        <h3 style="font-size:0.95rem;">No early warning</h3>
+        <p style="font-size:13.5px;">Without a forecast, truck routing and MRF staffing get planned reactively, months after volumes have already climbed.</p>
+      </div>
+      <div>
+        <h3 style="font-size:0.95rem;">Slow resident feedback loop</h3>
+        <p style="font-size:13.5px;">Complaints called in to the barangay hall often stall before reaching ENRO — and residents have no simple way to ask basic segregation questions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <div class="manifest" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+      <div>
+        <div class="manifest-head" style="margin-bottom:4px;"><span class="title">Ready to see this week's numbers?</span></div>
+        <p style="margin:0; padding-left:10px; font-size:13.5px;">The dashboard updates as new collection records come in.</p>
+      </div>
+      <a href="/dashboard" class="btn btn-primary">Open Dashboard</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

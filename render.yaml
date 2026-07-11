@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: bantay-basura
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --timeout 30 --graceful-timeout 20
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: LGU_NAME
+        value: Municipality of San Isidro
+      - key: LGU_PROVINCE
+        value: Nueva Ecija
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false

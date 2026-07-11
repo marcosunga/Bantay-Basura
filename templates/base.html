@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Bantay Basura{% endblock %} — {{ lgu_name }}</title>
+<meta name="description" content="Integrated Waste Management dashboard, predictive analytics, and citizen reporting for {{ lgu_name }}.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body>
+
+<div class="topbar">
+  <div class="shell">
+    <span><span class="status-dot"></span>ENRO SYSTEM STATUS: OPERATIONAL</span>
+    <span class="mono" id="clock-strip"></span>
+  </div>
+</div>
+
+<nav class="mainnav">
+  <div class="shell">
+    <a class="brand" href="/">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 8H18L17 20C16.9 21.1 16 22 14.9 22H9.1C8 22 7.1 21.1 7 20L6 8Z" stroke="white" stroke-width="1.6"/>
+          <path d="M4 8H20" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M9 5C9 3.9 9.9 3 11 3H13C14.1 3 15 3.9 15 5V8H9V5Z" stroke="white" stroke-width="1.6"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <div class="name">Bantay Basura</div>
+        <div class="sub">IWM Command Center</div>
+      </span>
+    </a>
+    <div class="navlinks" id="navlinks">
+      <a href="/dashboard" class="{{ 'active' if active=='dashboard' }}">Dashboard</a>
+      <a href="/predictive" class="{{ 'active' if active=='predictive' }}">Predictive</a>
+      <a href="/landfill-safety" class="{{ 'active' if active=='landfill_safety' }}">Landfill Safety</a>
+      <a href="/chatbot" class="{{ 'active' if active=='chatbot' }}">Basura Bot</a>
+      <a href="/education" class="{{ 'active' if active=='education' }}">Learn RA 9003</a>
+      <a href="/reports" class="cta {{ 'active' if active=='reports' }}">File a Report</a>
+    </div>
+    <button class="hamburger" id="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 6H19M3 11H19M3 16H19" stroke="#1A1815" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/predictive">Predictive</a>
+    <a href="/landfill-safety">Landfill Safety</a>
+    <a href="/chatbot">Basura Bot</a>
+    <a href="/education">Learn RA 9003</a>
+    <a href="/reports">File a Report</a>
+  </div>
+</nav>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer>
+  <div class="shell">
+    <div>
+      <div class="brand-text"><div class="name" style="font-size:0.95rem;">Bantay Basura</div></div>
+      <p class="foot-note" style="margin-top:6px;">{{ lgu_name }}{% if lgu_province %}, {{ lgu_province }}{% endif %} — Environment &amp; Natural Resources Office</p>
+    </div>
+    <div class="foot-note">Built on RA 9003 compliance data · Manifest ref. <span id="foot-ref"></span></div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

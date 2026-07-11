@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}Learn RA 9003{% endblock %}
+{% block content %}
+
+<section class="tight">
+  <div class="shell">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Resident Reference</span>
+        <h1 style="font-size:1.9rem;">Understanding RA 9003</h1>
+      </div>
+    </div>
+    <p style="max-width:640px;">Republic Act 9003, the Ecological Solid Waste Management Act of 2000, is the legal
+    foundation for how every LGU in the Philippines — including {{ lgu_name }} — must collect, segregate, and
+    dispose of waste. Here's what it means for your household.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="shell">
+    <div class="grid grid-3">
+      <div class="manifest">
+        <div class="manifest-head"><span class="title">Biodegradable</span><span class="code">Green bin</span></div>
+        <div class="manifest-body" style="font-size:13.5px;">
+          <p>Food scraps, garden trimmings, wet market waste. Best composted at home or brought to the barangay
+          composting facility — this is usually the largest share of household waste by weight.</p>
+        </div>
+      </div>
+      <div class="manifest">
+        <div class="manifest-head"><span class="title">Recyclable</span><span class="code">Blue bin</span></div>
+        <div class="manifest-body" style="font-size:13.5px;">
+          <p>Clean paper, cardboard, glass, metal cans, and rigid plastics. Rinse before binning — food residue
+          contaminates the whole batch at the Materials Recovery Facility (MRF).</p>
+        </div>
+      </div>
+      <div class="manifest">
+        <div class="manifest-head"><span class="title">Residual</span><span class="code">Black bin</span></div>
+        <div class="manifest-body" style="font-size:13.5px;">
+          <p>Sachets, diapers, styrofoam, soiled packaging — items with no current recovery path. Minimizing this
+          category is the clearest lever a household has over the LGU's diversion rate.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight" style="background:var(--paper-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="shell">
+    <div class="grid grid-2">
+      <div>
+        <h2 style="font-size:1.25rem;">What the law requires of the LGU</h2>
+        <ul style="font-size:13.5px; color:var(--ink-soft); padding-left:20px;">
+          <li>Set up a Materials Recovery Facility (MRF) per barangay or barangay cluster.</li>
+          <li>Enforce source segregation before collection.</li>
+          <li>Close or rehabilitate open and controlled dumpsites in favor of sanitary landfills.</li>
+          <li>Raise the waste diversion rate year over year through composting and recycling.</li>
+          <li>Maintain an Ecological Solid Waste Management Plan reviewed by the NSWMC.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 style="font-size:1.25rem;">What it means for residents</h2>
+        <ul style="font-size:13.5px; color:var(--ink-soft); padding-left:20px;">
+          <li>Segregating at home is a legal obligation, not a courtesy — LGUs may fine repeat non-compliance.</li>
+          <li>Open burning of household waste is prohibited nationwide.</li>
+          <li>Illegal dumping — including in creeks, vacant lots, or drainage — carries fines and possible
+            community service.</li>
+          <li>Residents can report violations through the barangay or this system's Reports page.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="shell">
+    <div class="section-head">
+      <div><span class="kicker">Do it yourself</span><h2 style="font-size:1.25rem;">Home Composting, Step by Step</h2></div>
+    </div>
+    <div class="grid grid-4">
+      <div class="card">
+        <div class="stamp" style="width:64px; height:64px; margin-bottom:14px;"><span class="stamp-value" style="font-size:1.1rem;">1</span></div>
+        <h3 style="font-size:0.95rem;">Set up a bin or pit</h3>
+        <p style="font-size:13px;">A shaded corner of the yard, a drum with holes, or a dug pit all work.</p>
+      </div>
+      <div class="card">
+        <div class="stamp" style="width:64px; height:64px; margin-bottom:14px;"><span class="stamp-value" style="font-size:1.1rem;">2</span></div>
+        <h3 style="font-size:0.95rem;">Layer browns &amp; greens</h3>
+        <p style="font-size:13px;">Roughly 3 parts dry leaves/paper to 1 part kitchen scraps. Skip meat &amp; oil.</p>
+      </div>
+      <div class="card">
+        <div class="stamp" style="width:64px; height:64px; margin-bottom:14px;"><span class="stamp-value" style="font-size:1.1rem;">3</span></div>
+        <h3 style="font-size:0.95rem;">Turn every 1–2 weeks</h3>
+        <p style="font-size:13px;">Keeps oxygen flowing so it breaks down without smelling.</p>
+      </div>
+      <div class="card">
+        <div class="stamp" style="width:64px; height:64px; margin-bottom:14px;"><span class="stamp-value" style="font-size:1.1rem;">4</span></div>
+        <h3 style="font-size:0.95rem;">Harvest in 4–8 weeks</h3>
+        <p style="font-size:13px;">Dark, crumbly, and earthy-smelling compost is ready for the garden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight" style="background:var(--paper-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="shell">
+    <div class="section-head">
+      <div><span class="kicker">Disposal Site Safety</span><h2 style="font-size:1.25rem;">Why Landfills Need Active Monitoring, Not Just Rules</h2></div>
+    </div>
+    <div class="grid grid-2">
+      <div>
+        <p style="font-size:13.5px;">RA 9003 requires LGUs to operate sanitary landfills rather than open dumpsites,
+        with engineered slopes, drainage, and capacity limits. The January 2026 collapse of the Binaliw landfill in
+        Cebu City — where a roughly 35-meter waste mound gave way and killed 36 people — showed what happens when a
+        site's actual operating height and rainfall drainage exceed what the design allows for.</p>
+        <p style="font-size:13.5px;">Investigators pointed to oversaturation from sustained rainfall and gaps in
+        slope engineering, including insufficient benching (terracing) at safe height intervals, as contributing
+        factors. Residents and workers had also raised concerns about the pile's height before the collapse.</p>
+      </div>
+      <div>
+        <p style="font-size:13.5px;">This system's <a href="/landfill-safety">Landfill Safety Monitor</a> tracks the
+        same risk factors — height, slope, saturation, benching compliance — at {{ lgu_name }}'s disposal site(s),
+        and logs an automatic advisory when a threshold is crossed, rather than waiting for a scheduled inspection.</p>
+        <p style="font-size:13.5px;">If you live or work near a disposal site and notice cracks, an unusually
+        high pile, standing water that isn't draining, or anything that feels unsafe, please
+        <a href="/reports">file a landfill hazard report</a> — early warnings matter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="shell">
+    <div class="manifest" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+      <div>
+        <div class="manifest-head" style="margin-bottom:4px;"><span class="title">Still have a question?</span></div>
+        <p style="margin:0; padding-left:10px; font-size:13.5px;">Basura Bot can walk through segregation, schedules, or RA 9003 details conversationally.</p>
+      </div>
+      <a href="/chatbot" class="btn btn-primary">Ask Basura Bot</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

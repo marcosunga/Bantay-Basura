@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}File a Report{% endblock %}
+{% block content %}
+
+<section class="tight">
+  <div class="shell">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Citizen Reporting</span>
+        <h1 style="font-size:1.9rem;">Flag a Waste Concern</h1>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="align-items:start;">
+      <div class="card">
+        <h3>New Report</h3>
+        <p style="font-size:13px;">Your report is routed to the barangay ENRO focal person. You may submit anonymously.</p>
+
+        <form id="report-form">
+          <div class="field">
+            <label>Category</label>
+            <div class="chip-select" id="category-chips">
+              <input type="radio" name="category" id="cat-dumping" value="illegal_dumping" checked>
+              <label for="cat-dumping">Illegal dumping</label>
+              <input type="radio" name="category" id="cat-missed" value="missed_collection">
+              <label for="cat-missed">Missed collection</label>
+              <input type="radio" name="category" id="cat-overflow" value="overflowing_bin">
+              <label for="cat-overflow">Overflowing bin</label>
+              <input type="radio" name="category" id="cat-burning" value="burning">
+              <label for="cat-burning">Open burning</label>
+              <input type="radio" name="category" id="cat-landfill" value="landfill_hazard">
+              <label for="cat-landfill">Landfill/disposal site hazard</label>
+              <input type="radio" name="category" id="cat-other" value="other">
+              <label for="cat-other">Other</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="description">What did you see?</label>
+            <textarea id="description" placeholder="e.g. Uncollected garbage piling up near the barangay covered court for a week." required></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="barangay-input">Barangay</label>
+              <input type="text" id="barangay-input" placeholder="e.g. Poblacion">
+            </div>
+            <div class="field">
+              <label for="reporter-name">Your name (optional)</label>
+              <input type="text" id="reporter-name" placeholder="Leave blank to stay anonymous">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="contact-number">Contact number (optional, for follow-up)</label>
+            <input type="text" id="contact-number" placeholder="09XX XXX XXXX">
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submit-btn">Submit Report</button>
+          <p class="form-note" style="margin-top:10px;">Reports are not for emergencies. For fire or immediate danger, contact your barangay hall directly.</p>
+        </form>
+
+        <div class="success-banner" id="success-banner">Report submitted — thank you. Reference number will appear here after submission.</div>
+      </div>
+
+      <div class="manifest">
+        <div class="manifest-head"><span class="title">Recent Reports</span><span class="code" id="report-count">—</span></div>
+        <div class="manifest-body" id="report-list">
+          <div class="loading-bar"><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+{% endblock %}

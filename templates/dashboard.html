@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<section class="tight">
+  <div class="shell">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Live Overview</span>
+        <h1 style="font-size:1.9rem;">Waste Management Dashboard</h1>
+      </div>
+      <div class="pill" id="last-updated">Loading…</div>
+    </div>
+    <p style="font-size:12.5px; margin-top:-10px;"><a href="/landfill-safety">→ Check the Landfill Safety Monitor</a> for waste-height, slope, and saturation status at local disposal sites.</p>
+
+    <div class="grid grid-4" id="kpi-row">
+      <div class="card"><div class="loading-bar"><span></span></div></div>
+      <div class="card"><div class="loading-bar"><span></span></div></div>
+      <div class="card"><div class="loading-bar"><span></span></div></div>
+      <div class="card"><div class="loading-bar"><span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="shell">
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Monthly Volume by Waste Type</h3>
+        <p style="font-size:12.5px;">Last 13 months, city-wide totals in kilograms.</p>
+        <canvas id="volumeChart" height="220"></canvas>
+      </div>
+      <div class="card">
+        <h3>Diversion Rate vs. Target</h3>
+        <p style="font-size:12.5px;">Share of waste diverted from disposal through recycling &amp; composting.</p>
+        <canvas id="diversionChart" height="220"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="shell">
+    <div class="section-head">
+      <div><span class="kicker">Wider Picture</span><h2 style="font-size:1.25rem;">Philippines — National IWM Context</h2></div>
+      <div class="pill" id="national-updated">Loading…</div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card" style="padding:0; overflow:hidden;">
+        <div id="phMap" style="width:100%; height:360px;"></div>
+      </div>
+      <div class="card">
+        <h3>How this LGU compares</h3>
+        <p style="font-size:12.5px;" id="national-summary">Loading national context…</p>
+        <div class="grid grid-2" style="margin-top:14px;">
+          <div>
+            <div class="metric" id="national-target" style="font-size:1.6rem;">—</div>
+            <div class="metric-label">RA 9003 diversion target</div>
+          </div>
+          <div>
+            <div class="metric" id="national-avg" style="font-size:1.6rem;">—</div>
+            <div class="metric-label">Last reported nat'l average</div>
+          </div>
+        </div>
+        <p class="foot-note" id="national-source" style="margin-top:14px; font-size:11.5px;"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="shell">
+    <div class="section-head">
+      <div><span class="kicker">Per Barangay</span><h2 style="font-size:1.25rem;">Collection Snapshot</h2></div>
+    </div>
+    <div class="manifest">
+      <div class="manifest-head"><span class="title">Barangay Ledger</span><span class="code">Latest recorded month</span></div>
+      <div class="manifest-body">
+        <table class="data-table" id="barangay-table">
+          <thead>
+            <tr>
+              <th>Barangay</th>
+              <th>Population</th>
+              <th>Monthly Waste (kg)</th>
+              <th>Collection Rate</th>
+              <th>Missed Pickups (30d)</th>
+            </tr>
+          </thead>
+          <tbody id="barangay-tbody">
+            <tr><td colspan="5" style="text-align:center; color:var(--ink-soft);">Loading records…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/vendor/leaflet.min.css') }}">
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vendor/leaflet.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

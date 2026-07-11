@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Predictive Analytics{% endblock %}
+{% block content %}
+
+<section class="tight">
+  <div class="shell">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Forecasting</span>
+        <h1 style="font-size:1.9rem;">Predictive Waste Analytics</h1>
+      </div>
+      <div class="field" style="margin:0; width:200px;">
+        <label for="waste-type-select">Waste type</label>
+        <select id="waste-type-select">
+          <option value="residual" selected>Residual</option>
+          <option value="biodegradable">Biodegradable</option>
+          <option value="recyclable">Recyclable</option>
+          <option value="special">Special / Hazardous</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="metric" id="stat-trend">—</div>
+        <div class="metric-label">Trend / Month</div>
+      </div>
+      <div class="card">
+        <div class="metric" id="stat-next-month">—</div>
+        <div class="metric-label">Forecast — Next Month</div>
+      </div>
+      <div class="card">
+        <div class="metric" id="stat-runway">—</div>
+        <div class="metric-label">Disposal Capacity Runway</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="shell">
+    <div class="card">
+      <h3>History &amp; 6-Month Forecast</h3>
+      <p style="font-size:12.5px;">Solid line: recorded collection totals. Dashed line: Holt's linear trend + seasonal projection, shaded band is the approximate 80% interval.</p>
+      <canvas id="forecastChart" height="260"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="shell">
+    <div class="grid grid-2">
+      <div class="manifest">
+        <div class="manifest-head"><span class="title">How this forecast works</span><span class="code">Model note</span></div>
+        <div class="manifest-body" style="font-size:13.5px;">
+          <p>The model fits a <strong>Holt linear trend</strong> (double exponential smoothing) to 30 months of
+          recorded collection data, then applies a <strong>seasonal index</strong> derived from the same history —
+          for example, waste typically rises in November–January due to the holiday season and dips slightly
+          during peak rainy months.</p>
+          <p style="margin-bottom:0;">This is a transparent statistical model rather than a black box, so ENRO
+          planning staff can explain and defend the numbers used in budget or hauling-contract discussions.</p>
+        </div>
+      </div>
+      <div class="manifest">
+        <div class="manifest-head"><span class="title">Capacity Runway Estimate</span><span class="code">Planning aid</span></div>
+        <div class="manifest-body" style="font-size:13.5px;">
+          <p>Enter the disposal facility's remaining capacity to see roughly how many months remain before
+          residual waste growth fills it, at the current trend rate.</p>
+          <div class="field">
+            <label for="capacity-input">Remaining capacity (tons)</label>
+            <input type="number" id="capacity-input" value="1200" min="1" step="10">
+          </div>
+          <button class="btn btn-primary btn-sm" id="recalc-btn">Recalculate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/predictive.js') }}"></script>
+{% endblock %}

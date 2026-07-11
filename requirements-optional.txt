@@ -1,0 +1,6 @@
+# Only needed if you connect a real Supabase project (db/schema.sql) and/or
+# enable the LLM fallback for Basura Bot. The app runs fully without these,
+# using the built-in offline demo dataset and rule-based chatbot.
+# Install with: pip install -r requirements-optional.txt
+supabase==2.7.4
+anthropic==0.34.2

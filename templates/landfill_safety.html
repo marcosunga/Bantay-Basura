@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Landfill Safety Monitor{% endblock %}
+{% block content %}
+
+<section class="tight">
+  <div class="shell">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Disposal Site Risk Monitoring</span>
+        <h1 style="font-size:1.9rem;">Landfill Safety Monitor</h1>
+      </div>
+      <div class="pill" id="overall-status-pill">Loading…</div>
+    </div>
+
+    <div class="callout">
+      <span class="callout-kicker">Why this page exists</span>
+      <p style="font-size:13.5px; margin-bottom:8px;">On January 8, 2026, a mound of waste roughly 35 meters high
+      collapsed at the Binaliw sanitary landfill in Cebu City, killing 36 workers and residents and injuring 18
+      others. A Mines and Geosciences Bureau review pointed to rain-driven oversaturation of the waste mass and
+      gaps in slope engineering — including insufficient benching (terracing) — as contributing factors. Nearby
+      residents and workers had also raised safety concerns about the pile's height before the collapse.</p>
+      <p style="font-size:13.5px;">This module gives {{ lgu_name }}'s ENRO office a standing way to track the
+      same risk factors — waste height, slope, rainfall saturation, and benching compliance — at its own
+      disposal site(s), and to log an automatic advisory the moment a threshold is crossed. Readings below are
+      <strong>synthetic demo data</strong> refreshed on a fixed schedule, not a live sensor feed, and the
+      thresholds are illustrative defaults — not a substitute for a certified geotechnical engineer's actual
+      slope-stability design. <a href="https://en.wikipedia.org/wiki/2026_Binaliw_landslide" target="_blank" rel="noopener">Background on the Binaliw incident ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="shell">
+    <div class="section-head">
+      <div><span class="kicker">Live Overview</span><h2 style="font-size:1.25rem;">Monitored Sites</h2></div>
+    </div>
+    <div class="grid grid-2" id="site-cards">
+      <div class="card"><div class="loading-bar"><span></span></div></div>
+      <div class="card"><div class="loading-bar"><span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="shell">
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Height &amp; Saturation Trend</h3>
+        <p style="font-size:12.5px;">Last 90 days, selected site. Dashed lines mark the safe-working and critical
+        thresholds.</p>
+        <div class="field" style="max-width:280px;">
+          <select id="site-select"></select>
+        </div>
+        <canvas id="trendChart" height="220"></canvas>
+      </div>
+      <div class="card">
+        <h3>Safety Thresholds Applied</h3>
+        <p style="font-size:12.5px;">Demo defaults, informed by factors cited in post-Binaliw reporting.</p>
+        <table class="data-table" id="threshold-table">
+          <thead><tr><th>Site</th><th>Safe height</th><th>Critical height</th><th>Bench interval</th></tr></thead>
+          <tbody id="threshold-tbody"><tr><td colspan="4" style="text-align:center; color:var(--ink-soft);">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="shell">
+    <div class="section-head">
+      <div><span class="kicker">Auto-Generated</span><h2 style="font-size:1.25rem;">Advisory Log</h2></div>
+    </div>
+    <div class="manifest">
+      <div class="manifest-head"><span class="title">Recent Alerts</span><span class="code" id="alert-count">—</span></div>
+      <div class="manifest-body" id="alert-list">
+        <div class="loading-bar"><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="shell">
+    <div class="manifest" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+      <div>
+        <div class="manifest-head" style="margin-bottom:4px;"><span class="title">See something concerning at a disposal site?</span></div>
+        <p style="margin:0; padding-left:10px; font-size:13.5px;">Cracks, unusual pile height, standing water, or anything that feels unsafe — report it directly so it reaches ENRO fast.</p>
+      </div>
+      <a href="/reports" class="btn btn-primary">Report a Landfill Hazard</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/landfill.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Basura Bot{% endblock %}
+{% block content %}
+
+<section class="tight">
+  <div class="shell">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Ask Anything About Waste</span>
+        <h1 style="font-size:1.9rem;">Basura Bot</h1>
+      </div>
+    </div>
+
+    <div class="chat-shell">
+      <div class="chat-sidebar">
+        <h4>Common Topics</h4>
+        <button class="topic-btn" data-msg="What are the segregation rules?">Segregation rules</button>
+        <button class="topic-btn" data-msg="What is the collection schedule?">Collection schedule</button>
+        <button class="topic-btn" data-msg="How do I compost at home?">Composting at home</button>
+        <button class="topic-btn" data-msg="How do I report illegal dumping?">Report illegal dumping</button>
+        <button class="topic-btn" data-msg="What is RA 9003?">What is RA 9003?</button>
+        <button class="topic-btn" data-msg="What is our diversion rate target?">Diversion rate target</button>
+        <hr style="border-color:rgba(255,255,255,0.15); margin:18px 0;">
+        <p style="font-size:12px; color:rgba(255,255,255,0.7);">Basura Bot answers from a curated ENRO knowledge
+        base. For urgent hazards (fire, medical), contact your barangay hall directly.</p>
+      </div>
+      <div class="chat-main">
+        <div class="chat-log" id="chat-log"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="Ask about segregation, schedules, composting…" autocomplete="off">
+          <button class="btn btn-primary" id="chat-send">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+{% endblock %}
