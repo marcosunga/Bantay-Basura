@@ -83,11 +83,64 @@ def get_barangay_snapshot():
         if client:
             try:
                 b_resp = client.table("barangays").select("*").execute()
-                if b_resp.data:
-                    # Real deployments would join against recent
-                    # waste_collection_data; kept simple here since exact SQL
-                    # depends on the LGU's date range.
-                    return b_resp.data
+                barangays = b_resp.data or []
+                if not barangays:
+                    return demo.generate_barangay_snapshot()
+
+                # Monthly waste per barangay: same month-bucketing approach as
+                # get_monthly_series, but grouped by barangay instead of
+                # city-wide, then we just use the most recent month present.
+                coll_resp = client.table("waste_collection_data").select(
+                    "barangay_id, collection_date, weight_kg"
+                ).order("collection_date").execute()
+                coll_rows = coll_resp.data or []
+
+                kg_by_barangay_month = {}
+                latest_month = None
+                for r in coll_rows:
+                    bid = r.get("barangay_id")
+                    if not bid or not r.get("collection_date"):
+                        continue
+                    month_key = r["collection_date"][:7]
+                    if latest_month is None or month_key > latest_month:
+                        latest_month = month_key
+                    kg_by_barangay_month.setdefault(bid, {}).setdefault(month_key, 0)
+                    kg_by_barangay_month[bid][month_key] += float(r.get("weight_kg") or 0)
+
+                # Missed-collection reports filed in the last 30 days, per
+                # barangay -- ties the table to the actual citizen reports
+                # rather than a random placeholder number.
+                cutoff = (datetime.datetime.now() - datetime.timedelta(days=30)).isoformat()
+                reports_resp = client.table("waste_reports").select(
+                    "barangay_id, category, created_at"
+                ).eq("category", "missed_collection").gte("created_at", cutoff).execute()
+                report_rows = reports_resp.data or []
+                missed_by_barangay = {}
+                for r in report_rows:
+                    bid = r.get("barangay_id")
+                    if not bid:
+                        continue
+                    missed_by_barangay[bid] = missed_by_barangay.get(bid, 0) + 1
+
+                rows = []
+                for b in barangays:
+                    bid = b["id"]
+                    monthly_kg = round(kg_by_barangay_month.get(bid, {}).get(latest_month, 0), 1) if latest_month else 0
+                    missed = missed_by_barangay.get(bid, 0)
+                    # The schema has no concept of "scheduled pickups," so
+                    # there's no exact numerator/denominator for a collection
+                    # rate. Approximate it from missed-collection reports
+                    # instead of showing a fixed/fake percentage.
+                    collection_rate = round(max(0.5, 1 - missed * 0.05), 3)
+                    rows.append({
+                        "name": b.get("name"),
+                        "population": b.get("population", 0),
+                        "households": b.get("households", 0),
+                        "monthly_kg": monthly_kg,
+                        "collection_rate": collection_rate,
+                        "missed_collections_30d": missed,
+                    })
+                return rows
             except Exception as exc:
                 print(f"[repository] get_barangay_snapshot: Supabase fetch failed, using demo data: {exc}")
         return demo.generate_barangay_snapshot()
@@ -120,22 +173,49 @@ def get_diversion_history(n_months: int = 12, labels=None, series=None):
 # ---------------------------------------------------------------------------
 # Citizen reports
 # ---------------------------------------------------------------------------
-def list_reports(status: str = None, limit: int = 50):
+def list_reports(status: str = None, limit: int = 50, months: int = None):
     client = get_client()
     if client:
         try:
             q = client.table("waste_reports").select("*").order("created_at", desc=True).limit(limit)
             if status:
                 q = q.eq("status", status)
+            if months:
+                cutoff = (datetime.datetime.now() - datetime.timedelta(days=months * 30)).isoformat()
+                q = q.gte("created_at", cutoff)
             resp = q.execute()
             return resp.data or []
         except Exception as exc:
             print(f"[repository] list_reports: Supabase fetch failed, using demo data: {exc}")
 
-    reports = demo.generate_reports(30)
+    reports = demo.generate_reports(60)
     if status:
         reports = [r for r in reports if r["status"] == status]
+    if months:
+        cutoff = datetime.datetime.now() - datetime.timedelta(days=months * 30)
+        reports = [r for r in reports if datetime.datetime.fromisoformat(r["created_at"]) >= cutoff]
     return reports[:limit]
+
+
+def get_reports_by_ids(ids: list):
+    """Look up specific reports by ID -- used by the "My Reports" panel so a
+    citizen can check the live status of reports they filed from this
+    browser. Only works against a real Supabase project: the offline demo
+    dataset is regenerated randomly on every request, so IDs from an earlier
+    request would never match anything and would incorrectly look "not
+    found" -- returning an empty list in that case is more honest than a
+    false match.
+    """
+    if not ids:
+        return []
+    client = get_client()
+    if client:
+        try:
+            resp = client.table("waste_reports").select("*").in_("id", ids).execute()
+            return resp.data or []
+        except Exception as exc:
+            print(f"[repository] get_reports_by_ids: Supabase fetch failed: {exc}")
+    return []
 
 
 def insert_report(payload: dict):
